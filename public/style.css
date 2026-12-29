@@ -18,9 +18,7 @@ main { padding-block: 22px 64px }
 h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -.045em; margin: 5px 0 8px }
 h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.02em }
 label { display: grid; gap: 5px; font-size: 13px; color: var(--muted) }
-.overview-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start }
-.overview { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 16px }
-.overview-reference { visibility: hidden }
+.overview { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 16px }
 .panel { background: white }
 .stage, .summary, .payer { padding: 16px }
 .stage { border-top: 2px solid #171717; padding-left: 0 }

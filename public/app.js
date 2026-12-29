@@ -205,14 +205,6 @@ async function start() {
     });
   }
   showStage(order, 2);
-  const overview = document.querySelector('.overview');
-  // Keep the invoice stage's height as the layout baseline at every width.
-  const reference = overview.cloneNode(true);
-  reference.classList.add('overview-reference');
-  reference.inert = true;
-  reference.setAttribute('aria-hidden', 'true');
-  for (const element of reference.querySelectorAll('[id]')) element.removeAttribute('id');
-  overview.after(reference);
   byId('loading').hidden = true;
   byId('portal').hidden = false;
 }
