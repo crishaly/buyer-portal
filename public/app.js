@@ -24,7 +24,7 @@ function renderName(container, name) {
   }
 }
 
-function renderRows(items) {
+function renderRows(items, invoiceReady) {
   const rows = items.map((item) => {
     const row = document.createElement('tr');
     row.setAttribute('role', 'row');
@@ -33,9 +33,10 @@ function renderRows(items) {
     const pending = item.status === 'pending';
     if (pending) row.classList.add('pending');
     if (item.shippingEta?.startsWith('5-7')) row.classList.add('longer-shipping');
+    const pendingLabel = invoiceReady ? 'На подборе · не входит в счёт' : 'Ожидает подбора';
     const values = [
       ['Вы запросили', item.clientName],
-      ['Предлагаем', pending ? 'Ожидает подбора' : item.supplierName],
+      ['Предлагаем', pending ? pendingLabel : item.supplierName],
       ['Количество', item.quantity + ' ' + item.unit],
       ['Цена за ед.', pending ? '—' : money(item.unitPriceKopecks)],
       ['Сумма', pending ? '—' : money(item.lineTotalKopecks)],
@@ -114,14 +115,14 @@ function showStage(order, stageIndex) {
     });
     const notice = document.createElement('strong');
     notice.append(link, ' не входит в счёт.');
-    exclusion.append(notice, ' Уточняем наличие и цену. Пока от вас ничего не требуется.');
+    exclusion.append(notice, ' Уточняем наличие. После обновления заявки цену и срок отгрузки можно будет посмотреть в строке товара.');
   }
   byId('invoice').hidden = !ready;
   byId('back-to-invoice').hidden = !ready;
 
   byId('received-items').hidden = !received;
   byId('offers').hidden = received;
-  if (!received) renderRows(items);
+  if (!received) renderRows(items, ready);
 }
 
 async function start() {
@@ -148,6 +149,11 @@ async function start() {
     entry.append(name, quantity);
     return entry;
   }));
+
+  byId('payer-link').addEventListener('click', () => {
+    byId('payer-details').open = true;
+    byId('payer-title').focus({ preventScroll: true });
+  });
 
   const steps = byId('steps');
   const buttons = [...steps.querySelectorAll('button')];

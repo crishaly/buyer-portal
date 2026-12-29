@@ -29,7 +29,7 @@
 <section class="panel summary" aria-labelledby="summary-title">
 <h2 id="summary-title" tabindex="-1">Стоимость и счёт</h2>
 <p class="amount" id="total"></p><p id="total-note"></p>
-<div id="invoice"><p class="payment">Учебный счёт · оплата не требуется</p><p class="invoice-exclusion" id="invoice-exclusion"></p><div class="invoice-actions"><a class="review-link" href="#items-title">Посмотреть товары</a><a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a></div></div>
+<div id="invoice"><p class="payment">Учебный счёт · оплата не требуется</p><p class="invoice-exclusion" id="invoice-exclusion"></p><div class="invoice-actions"><a class="review-link" href="#items-title">Посмотреть товары</a><a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a></div><a class="payer-link" id="payer-link" href="#payer-title">Реквизиты плательщика</a></div>
 </section>
 </div>
 
@@ -52,7 +52,7 @@
 <a class="back-to-invoice" id="back-to-invoice" href="#summary-title" hidden>К счёту ↑</a>
 </section>
 
-<details class="panel payer"><summary>Реквизиты плательщика</summary><dl id="payer"></dl></details>
+<details class="panel payer" id="payer-details"><summary id="payer-title">Реквизиты плательщика</summary><dl id="payer"></dl></details>
 </section>
 </main>
 </body>

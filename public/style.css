@@ -129,7 +129,8 @@ th:nth-child(n+3):nth-child(-n+5) { text-align: right }
   .top span { font-size: 12px }
 }
 .payer { margin-top: 20px; padding: 0 }
-.payer summary { padding: 12px 0 }
+.payer summary { padding: 12px 0; scroll-margin-block: 18px }
+.payer-link { display: inline-block; margin-top: 6px; padding-block: 6px; color: inherit; text-underline-offset: 3px }
 .payer dl { margin: 0 0 16px }
 
 .invoice-exclusion { color: #171717; margin-top: 8px; font-size: 14px }
