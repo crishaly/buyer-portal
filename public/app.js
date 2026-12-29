@@ -5,9 +5,9 @@ const rubles = new Intl.NumberFormat('ru-RU', {
 });
 const money = (kopecks) => rubles.format(kopecks / 100);
 const stages = [
-  { short: 'Получена', title: 'Заявка получена', note: 'Дальше подберём товары у поставщиков. Пока от вас ничего не требуется.' },
-  { short: 'Подбор', title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45° и готовим счёт. Пока от вас ничего не требуется.' },
-  { short: 'Счёт', title: 'Счёт на 9 позиций готов', note: 'Проверьте подобранные товары и их стоимость.' },
+  { short: 'Получена', step: 'Заявка получена', title: 'Заявка получена', note: 'Дальше подберём товары у поставщиков. Пока от вас ничего не требуется.' },
+  { short: 'Подбор', step: 'Подбираем товары', title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45° и готовим счёт. Пока от вас ничего не требуется.' },
+  { short: 'Счёт', step: 'Счёт готов', title: 'Счёт на 9 позиций готов', note: 'Проверьте подобранные товары и их стоимость.' },
 ];
 
 function renderName(container, name) {
@@ -70,10 +70,12 @@ function showStage(order, stageIndex) {
 
   setText('stage-title', stage.title);
   setText('stage-note', stage.note);
-  setText('summary-title', ready ? 'Сумма по счёту' : 'Предварительная сумма');
+  setText('summary-title', ready ? 'Сумма по счёту' : received ? 'Стоимость и счёт' : 'Предварительная сумма');
+  byId('total').hidden = received;
   setText('total', matched.length ? money(total) : 'Пока неизвестна');
-  setText('total-note', ready ? 'За ' + matched.length + ' из ' + items.length + ' позиций'
-    : received ? 'Рассчитаем после подбора товаров.' : 'Итог может измениться после подбора.');
+  setText('total-note', received ? 'Рассчитаем стоимость и подготовим счёт после подбора.'
+    : ready ? 'За ' + matched.length + ' из ' + items.length + ' позиций'
+    : 'За ' + matched.length + ' подобранных позиций. Цена тройника пока неизвестна.');
   setText('count', received ? 'Всего позиций: ' + items.length : 'Подобрано ' + matched.length + ' из ' + items.length);
   const pending = items.filter((item) => item.status === 'pending');
   byId('total').classList.toggle('amount-unknown', !matched.length);
@@ -114,17 +116,13 @@ function showStage(order, stageIndex) {
   }
   byId('invoice').hidden = !ready;
   byId('back-to-invoice').hidden = !ready;
-  byId('invoice-pending').hidden = ready;
 
-  byId('steps').replaceChildren(...stages.map(({ short }, index) => {
-    const step = document.createElement('li');
-    const marker = document.createElement('span');
-    marker.className = 'step-state';
-    marker.textContent = index < stageIndex ? 'Пройден' : index === stageIndex ? 'Сейчас' : 'Далее';
-    step.append(marker, short);
-    if (index < stageIndex) step.className = 'done';
-    if (index === stageIndex) step.setAttribute('aria-current', 'step');
-    return step;
+  byId('steps').replaceChildren(...stages.map(({ step }, index) => {
+    const item = document.createElement('li');
+    item.textContent = step;
+    if (index < stageIndex) item.className = 'done';
+    if (index === stageIndex) item.setAttribute('aria-current', 'step');
+    return item;
   }));
   byId('received-items').hidden = !received;
   byId('offers').hidden = received;
@@ -177,6 +175,9 @@ async function start() {
     label.addEventListener('click', () => {
       control.value = label.value;
       updateScenario();
+      const heading = byId('stage-title');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
     });
   }
   updateScenario();
