@@ -73,14 +73,13 @@ function showStage(order, stageIndex) {
   setText('stage-note', stage.note);
   byId('overview').dataset.stage = stageIndex;
   byId('received-cost').hidden = !received;
-  byId('estimate').hidden = received || ready;
-  byId('invoice-summary').hidden = !ready;
+  byId('invoice-summary').hidden = received;
+  byId('invoice').hidden = !ready;
   const itemCount = matched.length + ' из ' + items.length;
-  const amount = matched.length ? money(total) : 'Пока неизвестна';
-  setText('estimate-total', amount);
-  setText('estimate-note', 'За ' + matched.length + ' подобранных позиций. Цена тройника уточняется.');
-  setText('total', amount);
-  setText('total-note', 'В счёте ' + itemCount + ' позиций');
+  setText('summary-title', ready ? 'Сумма по счёту' : 'Предварительная сумма');
+  setText('total', matched.length ? money(total) : 'Пока неизвестна');
+  setText('total-note', ready ? 'В счёте ' + itemCount + ' позиций'
+    : 'За ' + matched.length + ' подобранных позиций. Цена тройника уточняется.');
   setText('count', received ? 'Всего позиций: ' + items.length
     : ready ? 'В счёте ' + itemCount + ' позиций' : 'Подобрано ' + itemCount);
   const pending = items.filter((item) => item.status === 'pending');
