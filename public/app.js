@@ -13,6 +13,7 @@ const stages = [
 function renderRows(items) {
   const rows = items.map((item) => {
     const row = document.createElement('tr');
+    row.setAttribute('role', 'row');
     const pending = item.status === 'pending';
     if (pending) row.classList.add('pending');
     const values = [
@@ -25,6 +26,7 @@ function renderRows(items) {
     ];
     values.forEach(([label, value], index) => {
       const cell = document.createElement('td');
+      cell.setAttribute('role', 'cell');
       cell.dataset.label = label;
       const content = document.createElement('span');
       content.textContent = value;
