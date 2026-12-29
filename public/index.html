@@ -18,7 +18,6 @@
 </div>
 <div class="overview">
 <section class="panel stage" aria-labelledby="stage-title">
-<p class="eyebrow">Обработка заявки</p>
 <div aria-live="polite"><h2 id="stage-title"></h2><p id="stage-note"></p></div>
 <ol id="steps" role="list"></ol>
 </section>
@@ -29,14 +28,15 @@
 <p id="invoice-pending" hidden>Счёт появится после подготовки предложения.</p>
 </section>
 </div>
+<details class="panel payer"><summary>Реквизиты плательщика</summary><dl id="payer"></dl></details>
 <section class="panel items" aria-labelledby="items-title">
 <div class="items-head"><h2 id="items-title">Позиции заявки</h2><p id="count"></p></div>
+<p class="pending-note" id="pending-note" hidden><a href="#position-10">К позиции на подборе</a></p>
 <table role="table" aria-labelledby="items-title">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">В вашей заявке</th><th role="columnheader" scope="col">Предложение поставщика</th><th role="columnheader" scope="col">Кол-во</th><th role="columnheader" scope="col">Цена</th><th role="columnheader" scope="col">Сумма</th><th role="columnheader" scope="col">Срок отгрузки</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">В вашей заявке</th><th role="columnheader" scope="col">Предложение поставщика</th><th role="columnheader" scope="col">Кол-во</th><th role="columnheader" scope="col">Цена за ед.</th><th role="columnheader" scope="col">Сумма</th><th role="columnheader" scope="col">Срок отгрузки</th></tr></thead>
 <tbody id="rows" role="rowgroup"></tbody>
 </table>
 </section>
-<details class="panel payer"><summary>Реквизиты покупателя и плательщика</summary><dl id="payer"></dl><p>Учебные реквизиты</p></details>
 </section>
 </main>
 </body>

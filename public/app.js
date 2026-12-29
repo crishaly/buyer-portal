@@ -5,22 +5,23 @@ const rubles = new Intl.NumberFormat('ru-RU', {
 });
 const money = (kopecks) => rubles.format(kopecks / 100);
 const stages = [
-  { title: 'Заявка получена', note: 'Мы получили список товаров. Следующий шаг — подбор у поставщиков. От вас пока ничего не требуется.' },
-  { title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45°. После подбора подготовим счёт. Пока от вас ничего не требуется.' },
-  { title: 'Счёт на 9 позиций готов', note: 'Проверьте предложенные товары и скачайте счёт. По тройнику ещё уточняем наличие.' },
+  { short: 'Получена', title: 'Заявка получена', note: 'Дальше подберём товары у поставщиков. Пока от вас ничего не требуется.' },
+  { short: 'Подбор', title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45° и готовим счёт. Пока от вас ничего не требуется.' },
+  { short: 'Счёт', title: 'Счёт на 9 позиций готов', note: 'Проверьте предложенные товары и скачайте счёт. По тройнику ещё уточняем наличие.' },
 ];
 
 function renderRows(items) {
   const rows = items.map((item) => {
     const row = document.createElement('tr');
     row.setAttribute('role', 'row');
+    row.id = 'position-' + item.id;
     const pending = item.status === 'pending';
     if (pending) row.classList.add('pending');
     const values = [
       ['В вашей заявке', item.clientName],
       ['Предложение поставщика', pending ? 'Ожидает подбора' : item.supplierName],
       ['Количество', item.quantity + ' ' + item.unit],
-      ['Цена', pending ? '—' : money(item.unitPriceKopecks)],
+      ['Цена за ед.', pending ? '—' : money(item.unitPriceKopecks)],
       ['Сумма', pending ? '—' : money(item.lineTotalKopecks)],
       ['Отгрузка', item.shippingEta?.replace(/(\d)-(\d)/, '$1–$2') ?? 'Пока неизвестна'],
     ];
@@ -32,11 +33,6 @@ function renderRows(items) {
       content.textContent = value;
       cell.append(content);
       if (pending && index === 1) content.className = 'tag';
-      if (!pending && index === 1) {
-        const sku = document.createElement('small');
-        sku.textContent = item.supplierSku;
-        cell.append(sku);
-      }
       row.append(cell);
     });
     return row;
@@ -61,15 +57,16 @@ function showStage(order, stageIndex) {
     ? 'За 9 из 10 позиций. Итог может измениться после подбора последнего товара.'
     : 'Рассчитаем после подбора товаров.');
   setText('count', 'Подобрано ' + matched.length + ' из ' + items.length);
+  byId('pending-note').hidden = matched.length !== items.length - 1;
   byId('invoice').hidden = !ready;
   byId('invoice-pending').hidden = ready;
 
-  byId('steps').replaceChildren(...stages.map(({ title }, index) => {
+  byId('steps').replaceChildren(...stages.map(({ short }, index) => {
     const step = document.createElement('li');
     const marker = document.createElement('span');
     marker.className = 'step-state';
     marker.textContent = index < stageIndex ? 'Пройден' : index === stageIndex ? 'Сейчас' : 'Далее';
-    step.append(marker, title);
+    step.append(marker, short);
     if (index < stageIndex) step.className = 'done';
     if (index === stageIndex) step.setAttribute('aria-current', 'step');
     return step;
