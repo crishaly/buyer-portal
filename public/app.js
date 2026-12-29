@@ -10,11 +10,24 @@ const stages = [
   { short: 'Счёт', title: 'Счёт на 9 позиций готов', note: 'Проверьте предложение. Итог по всей заявке может измениться после подбора последней позиции.' },
 ];
 
+function renderName(container, name) {
+  const pattern = /((?:DN|Ду)\s*\d+(?:\/\d+)?(?:×\d+(?:,\d+)?)?|SN\d+|\d+(?:,\d+)?\s*(?:мм|м)(?![а-я])|\d+°)/gi;
+  for (const [index, piece] of name.split(pattern).entries()) {
+    if (index % 2 === 0) {
+      container.append(piece);
+    } else {
+      const spec = document.createElement('span');
+      spec.className = 'product-spec';
+      spec.textContent = piece;
+      container.append(spec);
+    }
+  }
+}
+
 function renderRows(items) {
   const rows = items.map((item) => {
     const row = document.createElement('tr');
     row.setAttribute('role', 'row');
-    row.id = 'position-' + item.id;
     const pending = item.status === 'pending';
     if (pending) row.classList.add('pending');
     if (item.shippingEta?.startsWith('5-7')) row.classList.add('longer-shipping');
@@ -31,7 +44,15 @@ function renderRows(items) {
       cell.setAttribute('role', 'cell');
       cell.dataset.label = label;
       const content = document.createElement('span');
-      content.textContent = value;
+      if (index === 0) {
+        content.tabIndex = -1;
+        content.id = 'position-' + item.id;
+        renderName(content, value);
+      } else if (index === 1 && !pending) {
+        renderName(content, value);
+      } else {
+        content.textContent = value;
+      }
       cell.append(content);
       if (pending && index === 1) content.className = 'tag';
       row.append(cell);
@@ -79,6 +100,14 @@ function showStage(order, stageIndex) {
     const link = document.createElement('a');
     link.href = '#position-' + pending[0].id;
     link.textContent = pending[0].clientName;
+    link.addEventListener('click', (event) => {
+      const target = byId('position-' + pending[0].id);
+      if (!target) return;
+      event.preventDefault();
+      history.replaceState(null, '', link.hash);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'center' });
+    });
     exclusion.append('В счёт не вошла позиция «', link, '». Уточняем наличие.');
   }
   byId('invoice').hidden = !ready;
