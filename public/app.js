@@ -5,9 +5,9 @@ const rubles = new Intl.NumberFormat('ru-RU', {
 });
 const money = (kopecks) => rubles.format(kopecks / 100);
 const stages = [
-  { short: 'Получена', step: 'Заявка получена', title: 'Заявка получена', note: 'Дальше подберём товары у поставщиков. Пока от вас ничего не требуется.' },
-  { short: 'Подбор', step: 'Подбираем товары', title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45° и готовим счёт. Пока от вас ничего не требуется.' },
-  { short: 'Счёт', step: 'Счёт готов', title: 'Счёт на 9 позиций готов', note: 'Проверьте подобранные товары и их стоимость.' },
+  { step: 'Заявка получена', title: 'Заявка получена', note: 'Дальше подберём товары у поставщиков. Пока от вас ничего не требуется.' },
+  { step: 'Подбираем товары', title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45° и готовим счёт. Пока от вас ничего не требуется.' },
+  { step: 'Счёт готов', title: 'Счёт на 9 позиций готов', note: 'Проверьте подобранные товары и их стоимость.' },
 ];
 
 function renderName(container, name) {
@@ -154,33 +154,25 @@ async function start() {
     return entry;
   }));
 
-  const demoLink = byId('open-demo');
-  demoLink.addEventListener('click', () => { byId('demo').open = true; });
-  demoLink.hidden = false;
-  const control = byId('scenario');
-  const labels = document.querySelectorAll('.demo-labels button');
-  function updateScenario() {
-    const index = control.valueAsNumber;
-    control.setAttribute('aria-valuetext', stages[index].short);
-    byId('demo-track').dataset.stage = control.value;
-    for (const label of labels) {
-      if (label.value === control.value) label.setAttribute('aria-current', 'true');
-      else label.removeAttribute('aria-current');
-    }
-    showStage(order, index);
-  }
+  const toggle = byId('open-demo');
+  const controls = byId('demo');
+  const buttons = controls.querySelectorAll('button');
 
-  control.addEventListener('input', updateScenario);
-  for (const label of labels) {
-    label.addEventListener('click', () => {
-      control.value = label.value;
-      updateScenario();
-      const heading = byId('stage-title');
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView({ block: 'start' });
+  toggle.addEventListener('click', () => {
+    controls.hidden = !controls.hidden;
+    toggle.setAttribute('aria-expanded', String(!controls.hidden));
+  });
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      controls.querySelector('[aria-current]').removeAttribute('aria-current');
+      button.setAttribute('aria-current', 'true');
+      showStage(order, Number(button.value));
+      byId('stage-title').scrollIntoView({ block: 'nearest' });
     });
   }
-  updateScenario();
+  showStage(order, 2);
+  toggle.hidden = false;
   byId('loading').hidden = true;
   byId('portal').hidden = false;
 }

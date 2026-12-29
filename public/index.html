@@ -8,7 +8,17 @@
 <script type="module" src="./app.js"></script>
 </head>
 <body>
-<header><div class="top wrap"><strong>Кабинет покупателя</strong><a id="open-demo" href="#demo-title" hidden>Этапы демо</a></div></header>
+<header>
+  <div class="top wrap">
+    <strong>Кабинет покупателя</strong>
+    <button class="demo-toggle" id="open-demo" type="button" aria-expanded="false" aria-controls="demo" hidden>Этапы демо</button>
+  </div>
+  <div class="demo-labels wrap" id="demo" role="group" aria-labelledby="open-demo" hidden>
+    <button type="button" value="0">Получена</button>
+    <button type="button" value="1">Подбор</button>
+    <button type="button" value="2" aria-current="true">Счёт</button>
+  </div>
+</header>
 <main class="wrap" id="app">
 <p id="loading" role="status">Загружаем заявку…</p>
 <section id="portal" hidden>
@@ -47,19 +57,6 @@
 </section>
 
 <details class="panel payer"><summary>Реквизиты плательщика</summary><dl id="payer"></dl></details>
-<details class="demo" id="demo">
-  <summary id="demo-title">Переключить этап демо</summary>
-  <label for="scenario">Сменить этап в демо</label>
-  <div class="demo-track" id="demo-track" data-stage="2">
-    <input id="scenario" type="range" min="0" max="2" step="1" value="2" aria-valuetext="Счёт">
-  </div>
-  <div class="demo-labels">
-    <button type="button" value="0">Получена</button>
-    <button type="button" value="1">Подбор</button>
-    <button type="button" value="2" aria-current="true">Счёт</button>
-  </div>
-  <a class="stage-link" href="#stage-title">Посмотреть выбранный этап ↑</a>
-</details>
 </section>
 </main>
 </body>

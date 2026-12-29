@@ -113,73 +113,40 @@ th:nth-child(n+3):nth-child(-n+5) { text-align: right }
 .payer summary { padding: 12px 0 }
 .payer dl { margin: 0 0 16px }
 
-.demo { width: min(100%, 400px); min-width: 0 }
-.demo > label { display: block; color: #171717; font-weight: 650 }
-.demo-track { position: relative; --fill: 0% }
-.demo-track[data-stage="1"] { --fill: 50% }
-.demo-track[data-stage="2"] { --fill: 100% }
-.demo-track::before {
-  content: '';
-  position: absolute;
-  inset: 20px 11px auto;
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(to right, #171717 var(--fill), #d0d0d0 var(--fill));
-  pointer-events: none;
-}
-#scenario {
-  position: relative;
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-}
-#scenario::-webkit-slider-thumb {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border: 2px solid #171717;
-  border-radius: 50%;
-  background: white;
-}
-#scenario::-moz-range-thumb {
-  box-sizing: border-box;
-  width: 22px;
-  height: 22px;
-  border: 2px solid #171717;
-  border-radius: 50%;
-  background: white;
-}
-.demo-labels { display: grid; grid-template-columns: repeat(3, 1fr) }
-.demo-labels button {
-  min-height: 44px;
-  padding: 0 2px;
+.demo-toggle {
   border: 0;
   background: transparent;
+  color: inherit;
   font: inherit;
-  font-size: 13px;
-  color: #525252;
+  font-weight: 650;
+  min-height: 44px;
+  padding-inline: 8px;
+  white-space: nowrap;
   cursor: pointer;
 }
-.demo-labels button:first-child { text-align: left }
-.demo-labels button:last-child { text-align: right }
+.demo-labels:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 10px;
+}
+.demo-labels button {
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
 .demo-labels button[aria-current] {
-  color: #171717;
-  font-weight: 750;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: white;
 }
-@media (max-width: 820px) {
-  .demo { width: 100% }
-}
-
-.demo { width: 100%; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 10px }
-.demo[open] .demo-track, .demo[open] .demo-labels { max-width: 400px }
-.demo summary { min-height: 44px; padding-block: 10px }
-.demo > label { font-weight: 400 }
 .invoice-exclusion { color: #171717; margin-top: 8px; font-size: 14px }
 .invoice-exclusion strong { display: block }
 .invoice-exclusion a { color: inherit; text-underline-offset: 3px }
@@ -211,9 +178,6 @@ tr[id^="position-"]:is(:target, :focus) {
 .back-to-invoice[hidden] { display: none }
 
 #offers[hidden] { display: none }
-#open-demo, .stage-link { color: inherit; text-underline-offset: 3px }
-.stage-link { display: inline-block; margin-block: 4px 8px; padding-block: 8px }
-#stage-title, #demo-title { scroll-margin-block: 18px }
 #shipping-breakdown, #requested-items { list-style: none; margin: 0; padding: 0 }
 #shipping-breakdown { display: flex; flex-wrap: wrap; gap: 0 16px }
 #requested-items { margin-top: 8px }
