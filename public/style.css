@@ -148,7 +148,7 @@ th:nth-child(n+3):nth-child(-n+5) { text-align: right }
   border: 1px solid #767676;
   color: inherit;
   font-weight: 650;
-  text-underline-offset: 3px;
+  text-decoration: none;
   flex: 1 1 auto;
 }
 .product-spec { font-weight: 700 }
