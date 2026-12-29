@@ -28,12 +28,14 @@ function renderRows(items) {
   const rows = items.map((item) => {
     const row = document.createElement('tr');
     row.setAttribute('role', 'row');
+    row.tabIndex = -1;
+    row.id = 'position-' + item.id;
     const pending = item.status === 'pending';
     if (pending) row.classList.add('pending');
     if (item.shippingEta?.startsWith('5-7')) row.classList.add('longer-shipping');
     const values = [
-      ['В вашей заявке', item.clientName],
-      ['Предложение поставщика', pending ? 'Ожидает подбора' : item.supplierName],
+      ['Вы запросили', item.clientName],
+      ['Предлагаем', pending ? 'Ожидает подбора' : item.supplierName],
       ['Количество', item.quantity + ' ' + item.unit],
       ['Цена за ед.', pending ? '—' : money(item.unitPriceKopecks)],
       ['Сумма', pending ? '—' : money(item.lineTotalKopecks)],
@@ -44,11 +46,7 @@ function renderRows(items) {
       cell.setAttribute('role', 'cell');
       cell.dataset.label = label;
       const content = document.createElement('span');
-      if (index === 0) {
-        content.tabIndex = -1;
-        content.id = 'position-' + item.id;
-        renderName(content, value);
-      } else if (index === 1 && !pending) {
+      if (index === 0 || (index === 1 && !pending)) {
         renderName(content, value);
       } else {
         content.textContent = value;
@@ -75,8 +73,9 @@ function showStage(order, stageIndex) {
   setText('stage-note', stage.note);
   setText('summary-title', ready ? 'Сумма по счёту' : 'Предварительная сумма');
   setText('total', matched.length ? money(total) : 'Пока неизвестна');
+  byId('total-note').hidden = ready;
   setText('total-note', matched.length
-    ? ready ? 'За 9 из 10 позиций в этом счёте.' : 'За 9 из 10 позиций. Итог может измениться после подбора.'
+    ? 'Итог может измениться после подбора.'
     : 'Рассчитаем после подбора товаров.');
   setText('count', 'Подобрано ' + matched.length + ' из ' + items.length);
   const pending = items.filter((item) => item.status === 'pending');
@@ -90,8 +89,8 @@ function showStage(order, stageIndex) {
       const eta = item.shippingEta.replace(/ после оплаты$/, '').replace(/(\d)-(\d)/, '$1–$2');
       groups.set(eta, (groups.get(eta) ?? 0) + 1);
     }
-    const breakdown = [...groups].map(([eta, count]) => count + ' поз. за ' + eta);
-    shipping.textContent = 'Отгрузка после оплаты. ' + breakdown.join(', ещё ') + '.' +
+    const breakdown = [...groups].map(([eta, count]) => count + ' ' + (count === 1 ? 'позиция' : count >= 2 && count <= 4 ? 'позиции' : 'позиций') + ' — через ' + eta);
+    shipping.textContent = 'Учебные сроки отгрузки: ' + breakdown.join(', ') + '.' +
       (pending.length ? ' Срок по тройнику уточняем.' : '');
   }
   const exclusion = byId('invoice-exclusion');
@@ -108,9 +107,12 @@ function showStage(order, stageIndex) {
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'center' });
     });
-    exclusion.append('В сумму не входит позиция «', link, '». Уточняем наличие и цену. Пока от вас ничего не требуется.');
+    const notice = document.createElement('strong');
+    notice.append(link, ' не входит в счёт.');
+    exclusion.append(notice, ' Уточняем наличие и цену. Пока от вас ничего не требуется.');
   }
   byId('invoice').hidden = !ready;
+  byId('back-to-invoice').hidden = !ready;
   byId('invoice-pending').hidden = ready;
 
   byId('steps').replaceChildren(...stages.map(({ short }, index) => {

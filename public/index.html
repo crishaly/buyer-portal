@@ -22,9 +22,9 @@
 <ol id="steps" role="list"></ol>
 </section>
 <section class="panel summary" aria-labelledby="summary-title">
-<h2 id="summary-title">Стоимость и счёт</h2>
+<h2 id="summary-title" tabindex="-1">Стоимость и счёт</h2>
 <p class="amount" id="total"></p><p id="total-note"></p>
-<div id="invoice"><p class="payment">Учебный счёт · оплата не требуется</p><p class="invoice-exclusion" id="invoice-exclusion"></p><div class="invoice-actions"><a class="review-link" href="#items-title">Проверить 9 позиций</a><a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a></div></div>
+<div id="invoice"><p class="payment">Учебный счёт · оплата не требуется</p><p class="invoice-exclusion" id="invoice-exclusion"></p><div class="invoice-actions"><a class="review-link" href="#items-title">Посмотреть товары</a><a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a></div></div>
 <p id="invoice-pending" hidden>Счёт появится после подготовки предложения.</p>
 </section>
 </div>
@@ -37,6 +37,7 @@
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">В вашей заявке</th><th role="columnheader" scope="col">Предложение поставщика</th><th role="columnheader" scope="col">Кол-во</th><th role="columnheader" scope="col">Цена за ед.</th><th role="columnheader" scope="col">Сумма</th><th role="columnheader" scope="col">Срок отгрузки</th></tr></thead>
 <tbody id="rows" role="rowgroup"></tbody>
 </table>
+<a class="back-to-invoice" id="back-to-invoice" href="#summary-title" hidden>К счёту ↑</a>
 </section>
 
 <details class="panel payer"><summary>Реквизиты плательщика</summary><dl id="payer"></dl></details>
