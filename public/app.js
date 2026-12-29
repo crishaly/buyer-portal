@@ -116,10 +116,7 @@ function showStage(order, stageIndex) {
   if (ready && pending.length === 1) {
     const link = document.createElement('a');
     link.href = '#position-' + pending[0].id;
-    const arrow = document.createElement('span');
-    arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = '↓';
-    link.append(pending[0].clientName, ' ', arrow);
+    link.textContent = pending[0].clientName;
     link.addEventListener('click', (event) => {
       const target = byId('position-' + pending[0].id);
       if (!target) return;
@@ -130,7 +127,7 @@ function showStage(order, stageIndex) {
     });
     const notice = document.createElement('strong');
     notice.append(link, ' не входит в счёт.');
-    exclusion.append(notice, ' Уточняем наличие и цену.');
+    exclusion.append(notice, ' Уточняем наличие и цену. Нажмите на название, чтобы увидеть товар в списке.');
   }
   byId('back-to-invoice').hidden = !ready;
 
