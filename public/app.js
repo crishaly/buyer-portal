@@ -89,11 +89,9 @@ async function start() {
     detail.textContent = value;
     byId('payer').append(term, detail);
   }
-  const select = byId('scenario');
-  stages.forEach(({ title }, index) => select.add(new Option(title, index)));
-  select.value = '2';
-  select.addEventListener('change', () => showStage(order, Number(select.value)));
-  showStage(order, Number(select.value));
+  const control = byId('scenario');
+  control.addEventListener('change', (event) => showStage(order, Number(event.target.value)));
+  showStage(order, Number(control.querySelector(':checked').value));
   byId('loading').hidden = true;
   byId('portal').hidden = false;
 }
