@@ -8,17 +8,7 @@
 <script type="module" src="./app.js"></script>
 </head>
 <body>
-<header>
-  <div class="top wrap">
-    <strong>Кабинет покупателя</strong>
-    <button class="demo-toggle" id="open-demo" type="button" aria-expanded="false" aria-controls="demo" hidden>Этапы демо</button>
-  </div>
-  <div class="demo-labels wrap" id="demo" role="group" aria-labelledby="open-demo" hidden>
-    <button type="button" value="0">Получена</button>
-    <button type="button" value="1">Подбор</button>
-    <button type="button" value="2" aria-current="true">Счёт</button>
-  </div>
-</header>
+<header><div class="top wrap"><strong>Кабинет покупателя</strong></div></header>
 <main class="wrap" id="app">
 <p id="loading" role="status">Загружаем заявку…</p>
 <section id="portal" hidden>
@@ -29,7 +19,11 @@
 <div class="overview">
 <section class="panel stage" aria-labelledby="stage-title">
 <div aria-live="polite"><h2 id="stage-title" tabindex="-1"></h2><p id="stage-note"></p></div>
-<ol id="steps" role="list"></ol>
+<ol id="steps" role="list" aria-label="Этапы демо">
+  <li><button type="button" value="0">Заявка получена</button></li>
+  <li><button type="button" value="1">Подбираем товары</button></li>
+  <li><button type="button" value="2" aria-current="step">Счёт готов</button></li>
+</ol>
 </section>
 <section class="panel summary" aria-labelledby="summary-title">
 <h2 id="summary-title" tabindex="-1">Стоимость и счёт</h2>

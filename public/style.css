@@ -25,10 +25,27 @@ label { display: grid; gap: 5px; font-size: 13px; color: var(--muted) }
 .summary { background: #f3f3f3 }
 .stage h2 { font-size: 28px; margin: 8px 0 }
 .stage ol { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
-.stage li { font-size: 13px; border-top: 3px solid var(--line); padding-top: 8px; color: var(--muted) }
-.stage li.done { border-color: #777777 }
-.step-state { display: block; font-size: 12px; margin-bottom: 3px }
-.stage li[aria-current] { border-color: var(--ink); color: var(--ink); font-weight: 700 }
+.stage li { display: flex; min-width: 0 }
+.stage li button {
+  width: 100%;
+  min-height: 48px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.stage li button:hover { border-color: var(--ink) }
+.stage li button[aria-current] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: white;
+  font-weight: 700;
+}
 .amount { font-size: clamp(23px, 4vw, 36px); font-weight: 750; color: #161616; margin-top: 6px; letter-spacing: -.04em }
 .payment, #invoice-pending { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px }
 .button { display: flex; justify-content: space-between; gap: 10px; background: var(--ink); color: white; padding: 10px 14px; margin-top: 10px; border-radius: 2px; text-decoration: none; font-weight: 650 }
@@ -113,40 +130,6 @@ th:nth-child(n+3):nth-child(-n+5) { text-align: right }
 .payer summary { padding: 12px 0 }
 .payer dl { margin: 0 0 16px }
 
-.demo-toggle {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-weight: 650;
-  min-height: 44px;
-  padding-inline: 8px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.demo-labels:not([hidden]) {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-bottom: 10px;
-}
-.demo-labels button {
-  min-height: 44px;
-  padding-inline: 10px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: white;
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.demo-labels button[aria-current] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: white;
-}
 .invoice-exclusion { color: #171717; margin-top: 8px; font-size: 14px }
 .invoice-exclusion strong { display: block }
 .invoice-exclusion a { color: inherit; text-underline-offset: 3px }
