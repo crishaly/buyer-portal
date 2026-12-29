@@ -8,7 +8,7 @@
 <script type="module" src="./app.js"></script>
 </head>
 <body>
-<header><div class="top wrap"><strong>Кабинет покупателя</strong><span>Учебная заявка</span></div></header>
+<header><div class="top wrap"><strong>Кабинет покупателя</strong><a id="open-demo" href="#demo-title" hidden>Этапы демо</a></div></header>
 <main class="wrap" id="app">
 <p id="loading" role="status">Загружаем заявку…</p>
 <section id="portal" hidden>
@@ -18,7 +18,7 @@
 </div>
 <div class="overview">
 <section class="panel stage" aria-labelledby="stage-title">
-<div aria-live="polite"><h2 id="stage-title"></h2><p id="stage-note"></p></div>
+<div aria-live="polite"><h2 id="stage-title" tabindex="-1"></h2><p id="stage-note"></p></div>
 <ol id="steps" role="list"></ol>
 </section>
 <section class="panel summary" aria-labelledby="summary-title">
@@ -32,8 +32,15 @@
 
 <section class="panel items" aria-labelledby="items-title">
 <div class="items-head"><h2 id="items-title" tabindex="-1">Позиции заявки</h2><p id="count"></p></div>
-<p class="shipping-summary" id="shipping-summary" hidden></p>
-<table role="table" aria-labelledby="items-title">
+<div class="shipping-summary" id="shipping-summary" hidden>
+<p>Учебные сроки отгрузки</p>
+<ul id="shipping-breakdown"></ul>
+</div>
+<div id="received-items" hidden>
+<p>Начинаем подбор. Цены и сроки появятся позже.</p>
+<ul id="requested-items"></ul>
+</div>
+<table id="offers" role="table" aria-labelledby="items-title">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">В вашей заявке</th><th role="columnheader" scope="col">Предложение поставщика</th><th role="columnheader" scope="col">Кол-во</th><th role="columnheader" scope="col">Цена за ед.</th><th role="columnheader" scope="col">Сумма</th><th role="columnheader" scope="col">Срок отгрузки</th></tr></thead>
 <tbody id="rows" role="rowgroup"></tbody>
 </table>
@@ -41,8 +48,8 @@
 </section>
 
 <details class="panel payer"><summary>Реквизиты плательщика</summary><dl id="payer"></dl></details>
-<details class="demo">
-  <summary>Переключить этап демо</summary>
+<details class="demo" id="demo">
+  <summary id="demo-title">Переключить этап демо</summary>
   <label for="scenario">Сменить этап в демо</label>
   <div class="demo-track" id="demo-track" data-stage="2">
     <input id="scenario" type="range" min="0" max="2" step="1" value="2" aria-valuetext="Счёт">
@@ -52,6 +59,7 @@
     <button type="button" value="1">Подбор</button>
     <button type="button" value="2" aria-current="true">Счёт</button>
   </div>
+  <a class="stage-link" href="#stage-title">Посмотреть выбранный этап ↑</a>
 </details>
 </section>
 </main>

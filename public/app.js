@@ -63,36 +63,37 @@ function renderRows(items) {
 function showStage(order, stageIndex) {
   const stage = stages[stageIndex];
   const ready = stageIndex === 2;
-  const items = stageIndex === 0 ? order.items.map((item) => ({
-    ...item, status: 'pending', shippingEta: null,
-  })) : order.items;
-  const matched = items.filter((item) => item.status === 'matched');
+  const received = stageIndex === 0;
+  const items = order.items;
+  const matched = received ? [] : items.filter((item) => item.status === 'matched');
   const total = matched.reduce((sum, item) => sum + item.lineTotalKopecks, 0);
 
   setText('stage-title', stage.title);
   setText('stage-note', stage.note);
   setText('summary-title', ready ? 'Сумма по счёту' : 'Предварительная сумма');
   setText('total', matched.length ? money(total) : 'Пока неизвестна');
-  byId('total-note').hidden = ready;
-  setText('total-note', matched.length
-    ? 'Итог может измениться после подбора.'
-    : 'Рассчитаем после подбора товаров.');
-  setText('count', 'Подобрано ' + matched.length + ' из ' + items.length);
+  setText('total-note', ready ? 'За ' + matched.length + ' из ' + items.length + ' позиций'
+    : received ? 'Рассчитаем после подбора товаров.' : 'Итог может измениться после подбора.');
+  setText('count', received ? 'Всего позиций: ' + items.length : 'Подобрано ' + matched.length + ' из ' + items.length);
   const pending = items.filter((item) => item.status === 'pending');
   byId('total').classList.toggle('amount-unknown', !matched.length);
-  const shipping = byId('shipping-summary');
-  shipping.hidden = !matched.length;
-  if (matched.length) {
-    const groups = new Map();
-    for (const item of matched) {
-      if (!item.shippingEta) continue;
-      const eta = item.shippingEta.replace(/ после оплаты$/, '').replace(/(\d)-(\d)/, '$1–$2');
-      groups.set(eta, (groups.get(eta) ?? 0) + 1);
-    }
-    const breakdown = [...groups].map(([eta, count]) => count + ' ' + (count === 1 ? 'позиция' : count >= 2 && count <= 4 ? 'позиции' : 'позиций') + ' — через ' + eta);
-    shipping.textContent = 'Учебные сроки отгрузки: ' + breakdown.join(', ') + '.' +
-      (pending.length ? ' Срок по тройнику уточняем.' : '');
+  byId('shipping-summary').hidden = !matched.length;
+  const groups = new Map();
+  for (const item of matched) {
+    if (!item.shippingEta) continue;
+    const eta = item.shippingEta.replace(/ после оплаты$/, '').replace(/(\d)-(\d)/, '$1–$2');
+    groups.set(eta, (groups.get(eta) ?? 0) + 1);
   }
+  const plural = new Intl.PluralRules('ru');
+  const positionForms = { one: 'позиция', few: 'позиции', many: 'позиций', other: 'позиций' };
+  const positionCount = (count) => count + ' ' + positionForms[plural.select(count)];
+  const breakdown = [...groups].map(([eta, count]) => positionCount(count) + ' — ' + eta);
+  if (pending.length) breakdown.push(positionCount(pending.length) + ' — срок уточняем');
+  byId('shipping-breakdown').replaceChildren(...breakdown.map((text) => {
+    const entry = document.createElement('li');
+    entry.textContent = text;
+    return entry;
+  }));
   const exclusion = byId('invoice-exclusion');
   exclusion.replaceChildren();
   if (ready && pending.length === 1) {
@@ -125,7 +126,9 @@ function showStage(order, stageIndex) {
     if (index === stageIndex) step.setAttribute('aria-current', 'step');
     return step;
   }));
-  renderRows(items);
+  byId('received-items').hidden = !received;
+  byId('offers').hidden = received;
+  if (!received) renderRows(items);
 }
 
 async function start() {
@@ -143,6 +146,19 @@ async function start() {
     detail.textContent = value;
     byId('payer').append(term, detail);
   }
+  byId('requested-items').replaceChildren(...order.items.map((item) => {
+    const entry = document.createElement('li');
+    const name = document.createElement('span');
+    const quantity = document.createElement('span');
+    renderName(name, item.clientName);
+    quantity.textContent = item.quantity + ' ' + item.unit;
+    entry.append(name, quantity);
+    return entry;
+  }));
+
+  const demoLink = byId('open-demo');
+  demoLink.addEventListener('click', () => { byId('demo').open = true; });
+  demoLink.hidden = false;
   const control = byId('scenario');
   const labels = document.querySelectorAll('.demo-labels button');
   function updateScenario() {
