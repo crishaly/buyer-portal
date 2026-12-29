@@ -14,14 +14,17 @@
 <section id="portal" hidden>
 <div class="intro">
 <div><h1 id="number"></h1><p id="buyer"></p></div>
-<fieldset class="demo">
-  <legend>Этап в демо</legend>
-  <div class="demo-track" id="scenario">
-    <label><input type="radio" name="stage" value="0"><span>Получена</span></label>
-    <label><input type="radio" name="stage" value="1"><span>Подбор</span></label>
-    <label><input type="radio" name="stage" value="2" checked><span>Счёт</span></label>
+<div class="demo">
+  <label for="scenario">Сменить этап в демо</label>
+  <div class="demo-track" id="demo-track" data-stage="2">
+    <input id="scenario" type="range" min="0" max="2" step="1" value="2" aria-valuetext="Счёт">
   </div>
-</fieldset>
+  <div class="demo-labels">
+    <button type="button" value="0">Получена</button>
+    <button type="button" value="1">Подбор</button>
+    <button type="button" value="2" aria-current="true">Счёт</button>
+  </div>
+</div>
 </div>
 <div class="overview">
 <section class="panel stage" aria-labelledby="stage-title">

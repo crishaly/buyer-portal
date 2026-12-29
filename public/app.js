@@ -90,8 +90,26 @@ async function start() {
     byId('payer').append(term, detail);
   }
   const control = byId('scenario');
-  control.addEventListener('change', (event) => showStage(order, Number(event.target.value)));
-  showStage(order, Number(control.querySelector(':checked').value));
+  const labels = document.querySelectorAll('.demo-labels button');
+  function updateScenario() {
+    const index = control.valueAsNumber;
+    control.setAttribute('aria-valuetext', stages[index].short);
+    byId('demo-track').dataset.stage = control.value;
+    for (const label of labels) {
+      if (label.value === control.value) label.setAttribute('aria-current', 'true');
+      else label.removeAttribute('aria-current');
+    }
+    showStage(order, index);
+  }
+
+  control.addEventListener('input', updateScenario);
+  for (const label of labels) {
+    label.addEventListener('click', () => {
+      control.value = label.value;
+      updateScenario();
+    });
+  }
+  updateScenario();
   byId('loading').hidden = true;
   byId('portal').hidden = false;
 }
