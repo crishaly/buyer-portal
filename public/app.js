@@ -7,7 +7,7 @@ const money = (kopecks) => rubles.format(kopecks / 100);
 const stages = [
   { short: 'Получена', title: 'Заявка получена', note: 'Дальше подберём товары у поставщиков. Пока от вас ничего не требуется.' },
   { short: 'Подбор', title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45° и готовим счёт. Пока от вас ничего не требуется.' },
-  { short: 'Счёт', title: 'Счёт на 9 позиций готов', note: 'Проверьте предложение. Итог по всей заявке может измениться после подбора последней позиции.' },
+  { short: 'Счёт', title: 'Счёт на 9 позиций готов', note: 'Проверьте подобранные товары и их стоимость.' },
 ];
 
 function renderName(container, name) {
@@ -76,7 +76,7 @@ function showStage(order, stageIndex) {
   setText('summary-title', ready ? 'Сумма по счёту' : 'Предварительная сумма');
   setText('total', matched.length ? money(total) : 'Пока неизвестна');
   setText('total-note', matched.length
-    ? ready ? 'В счёте 9 из 10 позиций.' : 'За 9 из 10 позиций. Итог может измениться после подбора.'
+    ? ready ? 'За 9 из 10 позиций в этом счёте.' : 'За 9 из 10 позиций. Итог может измениться после подбора.'
     : 'Рассчитаем после подбора товаров.');
   setText('count', 'Подобрано ' + matched.length + ' из ' + items.length);
   const pending = items.filter((item) => item.status === 'pending');
@@ -90,9 +90,9 @@ function showStage(order, stageIndex) {
       const eta = item.shippingEta.replace(/ после оплаты$/, '').replace(/(\d)-(\d)/, '$1–$2');
       groups.set(eta, (groups.get(eta) ?? 0) + 1);
     }
-    const breakdown = [...groups].map(([eta, count]) => count + ' за ' + eta);
-    breakdown.push(pending.length + ' на подборе');
-    shipping.textContent = 'Отгрузка после оплаты · ' + breakdown.join(' · ');
+    const breakdown = [...groups].map(([eta, count]) => count + ' поз. за ' + eta);
+    shipping.textContent = 'Отгрузка после оплаты. ' + breakdown.join(', ещё ') + '.' +
+      (pending.length ? ' Срок по тройнику уточняем.' : '');
   }
   const exclusion = byId('invoice-exclusion');
   exclusion.replaceChildren();
@@ -108,7 +108,7 @@ function showStage(order, stageIndex) {
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'center' });
     });
-    exclusion.append('В счёт не вошла позиция «', link, '». Уточняем наличие.');
+    exclusion.append('В сумму не входит позиция «', link, '». Уточняем наличие и цену. Пока от вас ничего не требуется.');
   }
   byId('invoice').hidden = !ready;
   byId('invoice-pending').hidden = ready;
