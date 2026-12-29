@@ -76,7 +76,9 @@ function showStage(order, stageIndex) {
   setText('total-note', received ? 'Рассчитаем стоимость и подготовим счёт после подбора.'
     : ready ? 'За ' + matched.length + ' из ' + items.length + ' позиций'
     : 'За ' + matched.length + ' подобранных позиций. Цена тройника пока неизвестна.');
-  setText('count', received ? 'Всего позиций: ' + items.length : 'Подобрано ' + matched.length + ' из ' + items.length);
+  const itemCount = matched.length + ' из ' + items.length;
+  setText('count', received ? 'Всего позиций: ' + items.length
+    : ready ? 'В счёте ' + itemCount + ' позиций' : 'Подобрано ' + itemCount);
   const pending = items.filter((item) => item.status === 'pending');
   byId('total').classList.toggle('amount-unknown', !matched.length);
   byId('shipping-summary').hidden = !matched.length;
@@ -148,11 +150,16 @@ async function start() {
   }));
 
   const steps = byId('steps');
-  for (const button of steps.querySelectorAll('button')) {
+  const buttons = [...steps.querySelectorAll('button')];
+  for (const [index, button] of buttons.entries()) {
     button.addEventListener('click', () => {
-      steps.querySelector('[aria-current]').removeAttribute('aria-current');
-      button.setAttribute('aria-current', 'step');
-      showStage(order, Number(button.value));
+      for (const [stepIndex, step] of buttons.entries()) {
+        if (stepIndex === index) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+        step.querySelector('.step-state').textContent =
+          stepIndex < index ? 'Пройден' : stepIndex === index ? 'Сейчас' : 'Далее';
+      }
+      showStage(order, index);
     });
   }
   showStage(order, 2);

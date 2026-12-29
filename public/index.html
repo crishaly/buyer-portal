@@ -19,10 +19,11 @@
 <div class="overview">
 <section class="panel stage" aria-labelledby="stage-title">
 <div aria-live="polite"><h2 id="stage-title" tabindex="-1"></h2><p id="stage-note"></p></div>
-<ol id="steps" role="list" aria-label="Этапы демо">
-  <li><button type="button" value="0">Заявка получена</button></li>
-  <li><button type="button" value="1">Подбираем товары</button></li>
-  <li><button type="button" value="2" aria-current="step">Счёт готов</button></li>
+<p class="demo-caption" id="demo-caption">Показать этап демо</p>
+<ol id="steps" role="list" aria-labelledby="demo-caption">
+  <li><button type="button" value="0"><span class="step-state">Пройден</span>Заявка получена</button></li>
+  <li><button type="button" value="1"><span class="step-state">Пройден</span>Подбираем товары</button></li>
+  <li><button type="button" value="2" aria-current="step"><span class="step-state">Сейчас</span>Счёт готов</button></li>
 </ol>
 </section>
 <section class="panel summary" aria-labelledby="summary-title">
@@ -37,6 +38,7 @@
 <div class="items-head"><h2 id="items-title" tabindex="-1">Позиции заявки</h2><p id="count"></p></div>
 <div class="shipping-summary" id="shipping-summary" hidden>
 <p>Учебные сроки отгрузки</p>
+<p>В реальном заказе сроки считаются с момента оплаты.</p>
 <ul id="shipping-breakdown"></ul>
 </div>
 <div id="received-items" hidden>

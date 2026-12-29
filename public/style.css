@@ -24,7 +24,8 @@ label { display: grid; gap: 5px; font-size: 13px; color: var(--muted) }
 .stage { border-top: 2px solid #171717; padding-left: 0 }
 .summary { background: #f3f3f3 }
 .stage h2 { font-size: 28px; margin: 8px 0 }
-.stage ol { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.demo-caption { margin-top: 16px; font-size: 13px; font-weight: 650 }
+.stage ol { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
 .stage li { display: flex; min-width: 0 }
 .stage li button {
   width: 100%;
@@ -39,6 +40,7 @@ label { display: grid; gap: 5px; font-size: 13px; color: var(--muted) }
   line-height: 1.2;
   cursor: pointer;
 }
+.step-state { display: block; margin-bottom: 4px; font-size: 12px }
 .stage li button:hover { border-color: var(--ink) }
 .stage li button[aria-current] {
   border-color: var(--ink);
