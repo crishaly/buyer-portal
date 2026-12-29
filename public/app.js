@@ -71,17 +71,19 @@ function showStage(order, stageIndex) {
 
   setText('stage-title', stage.title);
   setText('stage-note', stage.note);
-  setText('summary-title', ready ? 'Сумма по счёту' : received ? 'Стоимость и счёт' : 'Предварительная сумма');
-  byId('total').hidden = received;
-  setText('total', matched.length ? money(total) : 'Пока неизвестна');
-  setText('total-note', received ? 'Рассчитаем стоимость и подготовим счёт после подбора.'
-    : ready ? 'За ' + matched.length + ' из ' + items.length + ' позиций'
-    : 'За ' + matched.length + ' подобранных позиций. Цена тройника пока неизвестна.');
+  byId('overview').dataset.stage = stageIndex;
+  byId('received-cost').hidden = !received;
+  byId('estimate').hidden = received || ready;
+  byId('invoice-summary').hidden = !ready;
   const itemCount = matched.length + ' из ' + items.length;
+  const amount = matched.length ? money(total) : 'Пока неизвестна';
+  setText('estimate-total', amount);
+  setText('estimate-note', 'За ' + matched.length + ' подобранных позиций. Цена тройника уточняется.');
+  setText('total', amount);
+  setText('total-note', 'В счёте ' + itemCount + ' позиций');
   setText('count', received ? 'Всего позиций: ' + items.length
     : ready ? 'В счёте ' + itemCount + ' позиций' : 'Подобрано ' + itemCount);
   const pending = items.filter((item) => item.status === 'pending');
-  byId('total').classList.toggle('amount-unknown', !matched.length);
   byId('shipping-summary').hidden = !matched.length;
   const groups = new Map();
   for (const item of matched) {
@@ -117,7 +119,6 @@ function showStage(order, stageIndex) {
     notice.append(link, ' не входит в счёт.');
     exclusion.append(notice, ' Уточняем наличие. После обновления заявки цену и срок отгрузки можно будет посмотреть в строке товара.');
   }
-  byId('invoice').hidden = !ready;
   byId('back-to-invoice').hidden = !ready;
 
   byId('received-items').hidden = !received;

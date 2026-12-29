@@ -16,7 +16,7 @@
 <div><h1 id="number"></h1><p id="buyer"></p></div>
 
 </div>
-<div class="overview">
+<div class="overview" id="overview">
 <section class="panel stage" aria-labelledby="stage-title">
 <div aria-live="polite"><h2 id="stage-title" tabindex="-1"></h2><p id="stage-note"></p></div>
 <p class="demo-caption" id="demo-caption">Показать этап демо</p>
@@ -25,9 +25,14 @@
   <li><button type="button" value="1"><span class="step-state">Пройден</span>Подбираем товары</button></li>
   <li><button type="button" value="2" aria-current="step"><span class="step-state">Сейчас</span>Счёт готов</button></li>
 </ol>
+<p class="stage-cost" id="received-cost" hidden>Стоимость и счёт появятся после подбора.</p>
+<div class="stage-cost" id="estimate" hidden>
+  <p>Предварительная сумма · <strong id="estimate-total"></strong></p>
+  <p id="estimate-note"></p>
+</div>
 </section>
-<section class="panel summary" aria-labelledby="summary-title">
-<h2 id="summary-title" tabindex="-1">Стоимость и счёт</h2>
+<section class="panel summary" id="invoice-summary" aria-labelledby="summary-title">
+<h2 id="summary-title" tabindex="-1">Сумма по счёту</h2>
 <p class="amount" id="total"></p><p id="total-note"></p>
 <div id="invoice"><p class="payment">Учебный счёт · оплата не требуется</p><p class="invoice-exclusion" id="invoice-exclusion"></p><div class="invoice-actions"><a class="review-link" href="#items-title">Посмотреть товары</a><a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a></div><a class="payer-link" id="payer-link" href="#payer-title">Реквизиты плательщика</a></div>
 </section>

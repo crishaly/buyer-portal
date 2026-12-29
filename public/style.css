@@ -138,7 +138,6 @@ th:nth-child(n+3):nth-child(-n+5) { text-align: right }
 .invoice-exclusion a { color: inherit; text-underline-offset: 3px }
 .shipping-summary { margin: 0 0 12px; font-size: 14px }
 .longer-shipping td:last-child span { font-weight: 700 }
-.amount.amount-unknown { font-size: 15px; font-weight: 500; letter-spacing: normal }
 .invoice-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 12px }
 .invoice-actions .button { margin: 0; flex: 1 1 auto }
 .review-link {
@@ -179,3 +178,14 @@ tr[id^="position-"]:is(:target, :focus) {
 @media (max-width: 480px) {
   #shipping-breakdown { display: block }
 }
+
+.overview[data-stage]:not([data-stage="2"]) {
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+}
+.overview[data-stage]:not([data-stage="2"]) + .overview-reference { display: none }
+.stage-cost { margin-top: 16px }
+#estimate > :first-child { color: var(--ink) }
+#estimate-note { margin-top: 2px; font-size: 13px }
+.overview .summary { align-self: start; border: 1px solid var(--line); background: white }
