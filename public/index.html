@@ -8,31 +8,58 @@
 <script type="module" src="./app.js"></script>
 </head>
 <body>
-<header><div class="top wrap"><strong>Кабинет покупателя</strong></div></header>
+<header>
+  <div class="top wrap">
+    <strong>Кабинет покупателя</strong>
+    <div id="order-identity" hidden><h1 id="number"></h1><p id="buyer"></p></div>
+  </div>
+</header>
 <main class="wrap" id="app">
 <p id="loading" role="status">Загружаем заявку…</p>
 <section id="portal" hidden>
-<div class="intro">
-<div><h1 id="number"></h1><p id="buyer"></p></div>
-
+<div class="demo-control" id="demo-control">
+  <span id="demo-label">Этап демо</span>
+  <div class="demo-buttons" role="group" aria-labelledby="demo-label">
+    <button type="button" value="0" aria-pressed="false">Получена</button>
+    <button type="button" value="1" aria-pressed="false">Подбор</button>
+    <button type="button" value="2" aria-pressed="true">Счёт</button>
+  </div>
 </div>
 <div class="overview">
 <section class="panel stage" aria-labelledby="stage-title">
 <div aria-live="polite"><h2 id="stage-title" tabindex="-1"></h2><p id="stage-note"></p></div>
-<p class="demo-caption" id="demo-caption">Показать этап демо</p>
-<ol id="steps" role="list" aria-labelledby="demo-caption">
-  <li><button type="button" value="0"><span class="step-state">Пройден</span>Заявка получена</button></li>
-  <li><button type="button" value="1"><span class="step-state">Пройден</span>Подбираем товары</button></li>
-  <li><button type="button" value="2" aria-current="step"><span class="step-state">Сейчас</span>Счёт готов</button></li>
+<ol id="steps" role="list" aria-label="Статус обработки заявки">
+  <li><span class="step-marker" aria-hidden="true">✓</span><strong>Заявка получена</strong><span class="step-state">Пройден</span></li>
+  <li><span class="step-marker" aria-hidden="true">✓</span><strong>Подбираем товары</strong><span class="step-state">Пройден</span></li>
+  <li aria-current="step"><span class="step-marker" aria-hidden="true">3</span><strong>Счёт готов</strong><span class="step-state">Сейчас</span></li>
 </ol>
+<div class="next-actions" aria-labelledby="actions-title">
+  <h3 id="actions-title">Ваши следующие действия</h3>
+  <p id="actions-note"></p>
+</div>
 </section>
 <section class="panel summary" aria-labelledby="summary-title">
 <h2 id="summary-title" tabindex="-1">Стоимость и счёт</h2>
 <p class="amount" id="total"></p><p id="total-note"></p>
-<div id="invoice"><p class="payment">Учебный счёт · оплата не требуется</p><p class="invoice-exclusion" id="invoice-exclusion"></p><div class="invoice-actions"><a class="review-link" href="#items-title">Посмотреть товары</a><a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a></div></div>
+<p class="terms-note" id="price-terms">НДС и доставка в сумме не уточнены.</p>
+<p class="payment" id="invoice">Учебный счёт, оплата не предусмотрена.</p>
+<div class="invoice-actions" id="invoice-actions">
+  <a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a>
+  <a class="review-link" href="#items-title">Посмотреть товары</a>
+</div>
 </section>
+<aside class="pending-alert" id="pending-alert" hidden>
+  <strong>1 позиция ожидает подбора</strong>
+  <p>Полная стоимость заявки станет известна после её подбора. <a id="pending-link" href="#">Перейти к позиции</a></p>
+</aside>
 </div>
 
+<div class="order-details">
+  <details class="payer"><summary>Реквизиты плательщика</summary>
+    <dl id="payer"></dl>
+    <p>Данные учебные. Редактирование реквизитов в демо недоступно.</p>
+  </details>
+</div>
 
 <section class="panel items" aria-labelledby="items-title">
 <div class="items-head"><h2 id="items-title" tabindex="-1">Позиции заявки</h2><p id="count"></p></div>
@@ -49,10 +76,10 @@
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">В вашей заявке</th><th role="columnheader" scope="col">Предложение поставщика</th><th role="columnheader" scope="col">Кол-во</th><th role="columnheader" scope="col">Цена за ед.</th><th role="columnheader" scope="col">Сумма</th><th role="columnheader" scope="col">Срок отгрузки</th></tr></thead>
 <tbody id="rows" role="rowgroup"></tbody>
 </table>
+<p class="items-total" id="items-total" hidden></p>
 <a class="back-to-invoice" id="back-to-invoice" href="#summary-title" hidden>К счёту ↑</a>
 </section>
 
-<details class="panel payer"><summary>Реквизиты плательщика</summary><dl id="payer"></dl></details>
 </section>
 </main>
 </body>
