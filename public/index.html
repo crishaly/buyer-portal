@@ -14,7 +14,7 @@
 <section id="portal" hidden>
 <div class="intro">
 <div><h1 id="number"></h1><p id="buyer"></p></div>
-
+<label class="demo">Этап в демо<select id="scenario"></select></label>
 </div>
 <div class="overview">
 <section class="panel stage" aria-labelledby="stage-title">
@@ -30,14 +30,13 @@
 </section>
 </div>
 <section class="panel items" aria-labelledby="items-title">
-<div class="items-head"><h2 id="items-title">Товары</h2><p id="count"></p></div>
+<div class="items-head"><h2 id="items-title">Позиции заявки</h2><p id="count"></p></div>
 <table role="table" aria-labelledby="items-title">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">В вашей заявке</th><th role="columnheader" scope="col">Предложение поставщика</th><th role="columnheader" scope="col">Кол-во</th><th role="columnheader" scope="col">Цена</th><th role="columnheader" scope="col">Сумма</th><th role="columnheader" scope="col">Отгрузка</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">В вашей заявке</th><th role="columnheader" scope="col">Предложение поставщика</th><th role="columnheader" scope="col">Кол-во</th><th role="columnheader" scope="col">Цена</th><th role="columnheader" scope="col">Сумма</th><th role="columnheader" scope="col">Срок отгрузки</th></tr></thead>
 <tbody id="rows" role="rowgroup"></tbody>
 </table>
 </section>
 <details class="panel payer"><summary>Реквизиты покупателя и плательщика</summary><dl id="payer"></dl><p>Учебные реквизиты</p></details>
-<footer class="demo"><label>Этап заявки в демо<select id="scenario"></select></label></footer>
 </section>
 </main>
 </body>

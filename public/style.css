@@ -29,7 +29,7 @@ select { font: inherit; color: #161616; padding: 10px 12px; background: white; b
 .stage ol { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
 .stage li { font-size: 13px; border-top: 3px solid var(--line); padding-top: 8px; color: var(--muted) }
 .stage li.done { border-color: #777777 }
-.stage li.done::before { content: '✓ '; }
+.step-state { display: block; font-size: 12px; margin-bottom: 3px }
 .stage li[aria-current] { border-color: var(--ink); color: var(--ink); font-weight: 700 }
 .amount { font-size: clamp(23px, 4vw, 36px); font-weight: 750; color: #161616; margin-top: 6px; letter-spacing: -.04em }
 .payment, #invoice-pending { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px }
@@ -38,8 +38,7 @@ select { font: inherit; color: #161616; padding: 10px 12px; background: white; b
 .button span, .fineprint { font-size: 13px }
 .fineprint { margin-top: 6px }
 .items, .payer { margin-top: 32px; border-top: 1px solid var(--line) }
-.demo { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 16px }
-.demo label { max-width: 290px }
+.demo { max-width: 100% }
 .items-head { padding: 18px 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px }
 th { background: #f3f3f3; color: #404040; font-size: 12px }
@@ -57,34 +56,43 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margi
 dt { color: var(--muted) }
 dd { overflow-wrap: anywhere }
 :focus-visible { outline: 3px solid #171717; outline-offset: 3px }
-@media (max-width: 760px) {
-  .wrap { width: calc(100% - 28px) }
-  main { padding-block: 22px 40px }
-  .intro { flex-direction: column; align-items: stretch }
-  .overview { grid-template-columns: 1fr }
-  .panel { padding: 16px }
-  .items { padding: 0 }
-  .items-head { padding: 16px }
-  table, tbody, tr { display: block }
-  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  tr { border-top: 1px solid var(--line); padding: 12px 0 }
-  td, td:first-child, td:last-child { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 1.8fr); gap: 2px 9px; width: auto; padding: 4px 0; border: 0 }
-  td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 400 }
-  td:nth-child(n+3):nth-child(-n+5) { text-align: left }
-  td small { grid-column: 2 }
-  td span { overflow-wrap: anywhere }
-  td .tag { justify-self: start }
-}
+th:nth-child(n+3):nth-child(-n+5) { text-align: right }
 select, .button { min-height: 44px }
-@media (max-width: 760px) {
-  td:nth-child(5) { padding-top: 6px }
+@media (max-width: 820px) {
+  .wrap { width: calc(100% - 32px) }
+  main { padding-block: 24px 40px }
+  .intro { flex-wrap: wrap; align-items: start; gap: 12px }
+  .overview { grid-template-columns: minmax(0, 1fr) }
+  .stage { padding: 18px 0 }
+  .summary, .payer { padding: 16px }
+  .items-head { flex-wrap: wrap }
+  table, tbody { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 8px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  tbody td, tbody td:first-child, tbody td:last-child {
+    display: block;
+    width: auto;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  td:nth-child(-n+2), td:last-child { grid-column: 1 / -1 }
+  td::before {
+    display: block;
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  td:first-child span { font-weight: 650 }
   .top strong { font-size: 15px }
   .top span { font-size: 12px }
-}
-th:nth-child(n+3):nth-child(-n+5) { text-align: right }
-@media (max-width: 760px) {
-  td:nth-child(-n+2) { grid-template-columns: minmax(0, 1fr) }
-  td small { grid-column: 1 }
-  td:first-child span { font-weight: 650 }
-  td:nth-child(2) { margin-bottom: 6px }
 }

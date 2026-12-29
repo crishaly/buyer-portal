@@ -6,8 +6,8 @@ const rubles = new Intl.NumberFormat('ru-RU', {
 const money = (kopecks) => rubles.format(kopecks / 100);
 const stages = [
   { title: 'Заявка получена', note: 'Мы получили список товаров. Следующий шаг — подбор у поставщиков. От вас пока ничего не требуется.' },
-  { title: 'Подбираем товары', note: 'Девять товаров уже подобраны. Уточняем наличие тройника DN160/110 45°. От вас пока ничего не требуется.' },
-  { title: 'Предложение и счёт готовы', note: 'Проверьте девять предложенных товаров и скачайте счёт. Тройник пока не входит в предложение и счёт.' },
+  { title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45°. После подбора подготовим счёт. Пока от вас ничего не требуется.' },
+  { title: 'Счёт на 9 позиций готов', note: 'Проверьте предложенные товары и скачайте счёт. По тройнику ещё уточняем наличие.' },
 ];
 
 function renderRows(items) {
@@ -55,6 +55,7 @@ function showStage(order, stageIndex) {
 
   setText('stage-title', stage.title);
   setText('stage-note', stage.note);
+  setText('summary-title', ready ? 'Сумма по счёту' : 'Предварительная сумма');
   setText('total', matched.length ? money(total) : 'Пока неизвестна');
   setText('total-note', matched.length
     ? 'За 9 из 10 позиций. Итог может измениться после подбора последнего товара.'
@@ -65,7 +66,10 @@ function showStage(order, stageIndex) {
 
   byId('steps').replaceChildren(...stages.map(({ title }, index) => {
     const step = document.createElement('li');
-    step.textContent = title;
+    const marker = document.createElement('span');
+    marker.className = 'step-state';
+    marker.textContent = index < stageIndex ? 'Пройден' : index === stageIndex ? 'Сейчас' : 'Далее';
+    step.append(marker, title);
     if (index < stageIndex) step.className = 'done';
     if (index === stageIndex) step.setAttribute('aria-current', 'step');
     return step;
