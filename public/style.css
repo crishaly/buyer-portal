@@ -25,7 +25,7 @@ label { display: grid; gap: 5px; font-size: 13px; color: var(--muted) }
 .summary { background: #f3f3f3 }
 .stage h2 { font-size: 28px; margin: 8px 0 }
 .demo-caption { margin-top: 16px; font-size: 13px; font-weight: 650 }
-.stage ol { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.stage ol { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
 .stage li { display: flex; min-width: 0 }
 .stage li button {
   width: 100%;
@@ -134,8 +134,9 @@ th:nth-child(n+3):nth-child(-n+5) { text-align: right }
 .payer dl { margin: 0 0 16px }
 
 .invoice-exclusion { color: #171717; margin-top: 8px; font-size: 14px }
-.invoice-exclusion strong { display: block }
-.invoice-exclusion a { color: inherit; text-underline-offset: 3px }
+.invoice-exclusion strong { display: block; color: #b42318 }
+.invoice-exclusion a { color: inherit; text-decoration: none }
+.pending-note { margin-top: 4px; font-size: 13px }
 .shipping-summary { margin: 0 0 12px; font-size: 14px }
 .longer-shipping td:last-child span { font-weight: 700 }
 .invoice-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 12px }
@@ -168,7 +169,6 @@ tr[id^="position-"]:is(:target, :focus) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
-  max-width: 720px;
   margin-top: 8px;
 }
 #shipping-breakdown li {
@@ -193,12 +193,11 @@ tr[id^="position-"]:is(:target, :focus) {
 }
 #requested-items li > :last-child { white-space: nowrap }
 @media (max-width: 480px) {
-  #shipping-breakdown { grid-template-columns: minmax(0, 1fr) }
-  #shipping-breakdown li { grid-template-columns: auto minmax(0, 1fr); align-items: baseline }
+  #shipping-breakdown { grid-template-columns: minmax(0, 1fr); gap: 4px }
+  #shipping-breakdown li { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; padding: 4px 8px }
   #shipping-breakdown li > strong { text-align: end }
 }
 
-.overview[data-stage="0"] { grid-template-columns: minmax(0, 1fr) }
 .stage-cost { margin-top: 16px }
 .overview .summary { align-self: start; border: 1px solid var(--line); background: white }
 

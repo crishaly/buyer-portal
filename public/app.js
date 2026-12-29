@@ -53,7 +53,13 @@ function renderRows(items, invoiceReady) {
         content.textContent = value;
       }
       cell.append(content);
-      if (pending && index === 1) content.className = 'tag';
+      if (pending && index === 1) {
+        content.className = 'tag';
+        const note = document.createElement('p');
+        note.className = 'pending-note';
+        note.textContent = 'После обновления заявки здесь появятся цена и срок отгрузки.';
+        cell.append(note);
+      }
       row.append(cell);
     });
     return row;
@@ -110,7 +116,10 @@ function showStage(order, stageIndex) {
   if (ready && pending.length === 1) {
     const link = document.createElement('a');
     link.href = '#position-' + pending[0].id;
-    link.textContent = pending[0].clientName;
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↓';
+    link.append(pending[0].clientName, ' ', arrow);
     link.addEventListener('click', (event) => {
       const target = byId('position-' + pending[0].id);
       if (!target) return;
@@ -121,7 +130,7 @@ function showStage(order, stageIndex) {
     });
     const notice = document.createElement('strong');
     notice.append(link, ' не входит в счёт.');
-    exclusion.append(notice, ' Уточняем наличие. После обновления заявки цену и срок отгрузки можно будет посмотреть в строке товара.');
+    exclusion.append(notice, ' Уточняем наличие и цену.');
   }
   byId('back-to-invoice').hidden = !ready;
 
@@ -162,36 +171,9 @@ async function start() {
 
   const steps = byId('steps');
   const buttons = [...steps.querySelectorAll('button')];
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const stageContent = [
-    byId('stage-title').parentElement,
-    byId('received-cost'),
-    byId('invoice-summary'),
-    byId('items-title').closest('.items'),
-  ];
-  let stageAnimations = [];
-  let switchVersion = 0;
-
-  function fadeStage(from, to, options) {
-    return stageContent.filter((element) => !element.hidden)
-      .map((element) => element.animate([{ opacity: from }, { opacity: to }], options));
-  }
-
   for (const [index, button] of buttons.entries()) {
-    button.addEventListener('click', async () => {
-      const version = ++switchVersion;
-      for (const animation of stageAnimations) animation.cancel();
-      stageAnimations = [];
+    button.addEventListener('click', () => {
       if (button.hasAttribute('aria-current')) return;
-
-      if (!reducedMotion.matches) {
-        stageAnimations = fadeStage(1, 0.12, { duration: 120, easing: 'ease-in', fill: 'forwards' });
-        await Promise.allSettled(stageAnimations.map((animation) => animation.finished));
-        if (version !== switchVersion) return;
-        for (const animation of stageAnimations) animation.cancel();
-        stageAnimations = [];
-      }
-
       for (const [stepIndex, step] of buttons.entries()) {
         if (stepIndex === index) step.setAttribute('aria-current', 'step');
         else step.removeAttribute('aria-current');
@@ -199,9 +181,6 @@ async function start() {
           stepIndex < index ? 'Пройден' : stepIndex === index ? 'Сейчас' : 'Далее';
       }
       showStage(order, index);
-      if (!reducedMotion.matches) {
-        stageAnimations = fadeStage(0.12, 1, { duration: 240, easing: 'ease-out' });
-      }
     });
   }
   showStage(order, 2);
