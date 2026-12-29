@@ -162,15 +162,31 @@ async function start() {
 
   const steps = byId('steps');
   const buttons = [...steps.querySelectorAll('button')];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stageContent = [
+    byId('stage-title').parentElement,
+    byId('received-cost'),
+    byId('invoice-summary'),
+    byId('items-title').closest('.items'),
+  ];
+  let stageAnimations = [];
   for (const [index, button] of buttons.entries()) {
     button.addEventListener('click', () => {
+      if (button.hasAttribute('aria-current')) return;
       for (const [stepIndex, step] of buttons.entries()) {
         if (stepIndex === index) step.setAttribute('aria-current', 'step');
         else step.removeAttribute('aria-current');
         step.querySelector('.step-state').textContent =
           stepIndex < index ? 'Пройден' : stepIndex === index ? 'Сейчас' : 'Далее';
       }
+      for (const animation of stageAnimations) animation.cancel();
       showStage(order, index);
+      stageAnimations = reducedMotion.matches ? [] : stageContent
+        .filter((element) => !element.hidden)
+        .map((element) => element.animate(
+          [{ opacity: 0.65 }, { opacity: 1 }],
+          { duration: 180, easing: 'ease-out' },
+        ));
     });
   }
   showStage(order, 2);
