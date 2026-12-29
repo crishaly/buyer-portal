@@ -22,7 +22,7 @@ label { display: grid; gap: 5px; font-size: 13px; color: var(--muted) }
 .panel { background: white }
 .stage, .summary, .payer { padding: 16px }
 .stage { border-top: 2px solid #171717; padding-left: 0 }
-.summary { background: #f3f3f3 }
+.summary { align-self: stretch; background: #f3f3f3 }
 .stage h2 { font-size: 28px; margin: 8px 0 }
 .demo-caption { margin-top: 16px; font-size: 13px; font-weight: 650 }
 .stage ol { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
@@ -49,6 +49,7 @@ label { display: grid; gap: 5px; font-size: 13px; color: var(--muted) }
   font-weight: 700;
 }
 .amount { font-size: clamp(23px, 4vw, 36px); font-weight: 750; color: #161616; margin-top: 6px; letter-spacing: -.04em }
+#total[hidden] + #total-note { margin-top: 6px }
 .payment, #invoice-pending { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px }
 .button { display: flex; justify-content: space-between; gap: 10px; background: var(--ink); color: white; padding: 10px 14px; margin-top: 10px; border-radius: 2px; text-decoration: none; font-weight: 650 }
 .button:hover { background: #383838 }
