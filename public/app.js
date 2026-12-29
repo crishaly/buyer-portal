@@ -94,11 +94,16 @@ function showStage(order, stageIndex) {
   const plural = new Intl.PluralRules('ru');
   const positionForms = { one: 'позиция', few: 'позиции', many: 'позиций', other: 'позиций' };
   const positionCount = (count) => count + ' ' + positionForms[plural.select(count)];
-  const breakdown = [...groups].map(([eta, count]) => positionCount(count) + ' — ' + eta);
-  if (pending.length) breakdown.push(positionCount(pending.length) + ' — срок уточняем');
-  byId('shipping-breakdown').replaceChildren(...breakdown.map((text) => {
+  const breakdown = [...groups].map(([eta, count]) => ({ count, eta, waiting: false }));
+  if (pending.length) breakdown.push({ count: pending.length, eta: 'Срок уточняем', waiting: true });
+  byId('shipping-breakdown').replaceChildren(...breakdown.map(({ count, eta, waiting }) => {
     const entry = document.createElement('li');
-    entry.textContent = text;
+    const quantity = document.createElement('span');
+    const deadline = document.createElement('strong');
+    quantity.textContent = positionCount(count);
+    deadline.textContent = eta;
+    entry.classList.toggle('shipping-waiting', waiting);
+    entry.append(quantity, deadline);
     return entry;
   }));
   const exclusion = byId('invoice-exclusion');
