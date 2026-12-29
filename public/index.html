@@ -14,17 +14,7 @@
 <section id="portal" hidden>
 <div class="intro">
 <div><h1 id="number"></h1><p id="buyer"></p></div>
-<div class="demo">
-  <label for="scenario">Сменить этап в демо</label>
-  <div class="demo-track" id="demo-track" data-stage="2">
-    <input id="scenario" type="range" min="0" max="2" step="1" value="2" aria-valuetext="Счёт">
-  </div>
-  <div class="demo-labels">
-    <button type="button" value="0">Получена</button>
-    <button type="button" value="1">Подбор</button>
-    <button type="button" value="2" aria-current="true">Счёт</button>
-  </div>
-</div>
+
 </div>
 <div class="overview">
 <section class="panel stage" aria-labelledby="stage-title">
@@ -34,19 +24,32 @@
 <section class="panel summary" aria-labelledby="summary-title">
 <h2 id="summary-title">Стоимость и счёт</h2>
 <p class="amount" id="total"></p><p id="total-note"></p>
-<div id="invoice"><p class="payment">Оплата · <strong>Не оплачено</strong></p><a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a><p class="fineprint">Счёт DEMO-853933 · Учебный документ. Оплачивать его не нужно.</p></div>
+<div id="invoice"><p class="payment">Оплата · <strong>Не оплачено</strong></p><p class="invoice-exclusion" id="invoice-exclusion"></p><a class="button" href="./materials/invoice-demo.pdf" download="DEMO-853933.pdf">Скачать счёт <span>PDF</span></a><p class="fineprint">Счёт DEMO-853933 · Учебный документ. Оплачивать его не нужно.</p></div>
 <p id="invoice-pending" hidden>Счёт появится после подготовки предложения.</p>
 </section>
 </div>
+<details class="demo">
+  <summary>Переключить этап демо</summary>
+  <label for="scenario">Сменить этап в демо</label>
+  <div class="demo-track" id="demo-track" data-stage="2">
+    <input id="scenario" type="range" min="0" max="2" step="1" value="2" aria-valuetext="Счёт">
+  </div>
+  <div class="demo-labels">
+    <button type="button" value="0">Получена</button>
+    <button type="button" value="1">Подбор</button>
+    <button type="button" value="2" aria-current="true">Счёт</button>
+  </div>
+</details>
 <details class="panel payer"><summary>Реквизиты плательщика</summary><dl id="payer"></dl></details>
 <section class="panel items" aria-labelledby="items-title">
 <div class="items-head"><h2 id="items-title">Позиции заявки</h2><p id="count"></p></div>
-<p class="pending-note" id="pending-note" hidden><a href="#position-10">К позиции на подборе</a></p>
+<p class="shipping-summary" id="shipping-summary" hidden></p>
 <table role="table" aria-labelledby="items-title">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">В вашей заявке</th><th role="columnheader" scope="col">Предложение поставщика</th><th role="columnheader" scope="col">Кол-во</th><th role="columnheader" scope="col">Цена за ед.</th><th role="columnheader" scope="col">Сумма</th><th role="columnheader" scope="col">Срок отгрузки</th></tr></thead>
 <tbody id="rows" role="rowgroup"></tbody>
 </table>
 </section>
+
 </section>
 </main>
 </body>

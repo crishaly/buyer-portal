@@ -109,8 +109,6 @@ th:nth-child(n+3):nth-child(-n+5) { text-align: right }
 .payer { margin-top: 20px; padding: 0 }
 .payer summary { padding: 12px 0 }
 .payer dl { margin: 0 0 16px }
-.pending-note { margin: -4px 0 14px }
-.pending-note a { color: inherit; text-underline-offset: 3px }
 tr:target { outline: 2px solid #171717; outline-offset: -2px }
 
 .demo { width: min(100%, 400px); min-width: 0 }
@@ -175,3 +173,13 @@ tr:target { outline: 2px solid #171717; outline-offset: -2px }
 @media (max-width: 820px) {
   .demo { width: 100% }
 }
+
+.demo { width: 100%; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 10px }
+.demo[open] .demo-track, .demo[open] .demo-labels { max-width: 400px }
+.demo summary { min-height: 44px; padding-block: 10px }
+.demo > label { font-weight: 400 }
+.invoice-exclusion { color: #171717; margin-top: 8px; font-size: 14px }
+.invoice-exclusion a { color: inherit; text-underline-offset: 3px }
+.shipping-summary { margin: 0 0 12px; font-size: 14px }
+.longer-shipping td:last-child span { font-weight: 700 }
+.amount.amount-unknown { font-size: 15px; font-weight: 500; letter-spacing: normal }

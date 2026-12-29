@@ -7,7 +7,7 @@ const money = (kopecks) => rubles.format(kopecks / 100);
 const stages = [
   { short: 'Получена', title: 'Заявка получена', note: 'Дальше подберём товары у поставщиков. Пока от вас ничего не требуется.' },
   { short: 'Подбор', title: 'Подбираем товары', note: 'Уточняем наличие тройника DN160/110 45° и готовим счёт. Пока от вас ничего не требуется.' },
-  { short: 'Счёт', title: 'Счёт на 9 позиций готов', note: 'Проверьте предложенные товары и скачайте счёт. По тройнику ещё уточняем наличие.' },
+  { short: 'Счёт', title: 'Счёт на 9 позиций готов', note: 'Проверьте предложение. Итог по всей заявке может измениться после подбора последней позиции.' },
 ];
 
 function renderRows(items) {
@@ -17,13 +17,14 @@ function renderRows(items) {
     row.id = 'position-' + item.id;
     const pending = item.status === 'pending';
     if (pending) row.classList.add('pending');
+    if (item.shippingEta?.startsWith('5-7')) row.classList.add('longer-shipping');
     const values = [
       ['В вашей заявке', item.clientName],
       ['Предложение поставщика', pending ? 'Ожидает подбора' : item.supplierName],
       ['Количество', item.quantity + ' ' + item.unit],
       ['Цена за ед.', pending ? '—' : money(item.unitPriceKopecks)],
       ['Сумма', pending ? '—' : money(item.lineTotalKopecks)],
-      ['Отгрузка', item.shippingEta?.replace(/(\d)-(\d)/, '$1–$2') ?? 'Пока неизвестна'],
+      ['Отгрузка', item.shippingEta?.replace(/ после оплаты$/, '').replace(/(\d)-(\d)/, '$1–$2') ?? 'Пока неизвестна'],
     ];
     values.forEach(([label, value], index) => {
       const cell = document.createElement('td');
@@ -54,10 +55,32 @@ function showStage(order, stageIndex) {
   setText('summary-title', ready ? 'Сумма по счёту' : 'Предварительная сумма');
   setText('total', matched.length ? money(total) : 'Пока неизвестна');
   setText('total-note', matched.length
-    ? 'За 9 из 10 позиций. Итог может измениться после подбора последнего товара.'
+    ? ready ? 'В счёте 9 из 10 позиций.' : 'За 9 из 10 позиций. Итог может измениться после подбора.'
     : 'Рассчитаем после подбора товаров.');
   setText('count', 'Подобрано ' + matched.length + ' из ' + items.length);
-  byId('pending-note').hidden = matched.length !== items.length - 1;
+  const pending = items.filter((item) => item.status === 'pending');
+  byId('total').classList.toggle('amount-unknown', !matched.length);
+  const shipping = byId('shipping-summary');
+  shipping.hidden = !matched.length;
+  if (matched.length) {
+    const groups = new Map();
+    for (const item of matched) {
+      if (!item.shippingEta) continue;
+      const eta = item.shippingEta.replace(/ после оплаты$/, '').replace(/(\d)-(\d)/, '$1–$2');
+      groups.set(eta, (groups.get(eta) ?? 0) + 1);
+    }
+    const breakdown = [...groups].map(([eta, count]) => count + ' за ' + eta);
+    breakdown.push(pending.length + ' на подборе');
+    shipping.textContent = 'Отгрузка после оплаты · ' + breakdown.join(' · ');
+  }
+  const exclusion = byId('invoice-exclusion');
+  exclusion.replaceChildren();
+  if (ready && pending.length === 1) {
+    const link = document.createElement('a');
+    link.href = '#position-' + pending[0].id;
+    link.textContent = pending[0].clientName;
+    exclusion.append('В счёт не вошла позиция «', link, '». Уточняем наличие.');
+  }
   byId('invoice').hidden = !ready;
   byId('invoice-pending').hidden = ready;
 
