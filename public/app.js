@@ -170,23 +170,38 @@ async function start() {
     byId('items-title').closest('.items'),
   ];
   let stageAnimations = [];
+  let switchVersion = 0;
+
+  function fadeStage(from, to, options) {
+    return stageContent.filter((element) => !element.hidden)
+      .map((element) => element.animate([{ opacity: from }, { opacity: to }], options));
+  }
+
   for (const [index, button] of buttons.entries()) {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
+      const version = ++switchVersion;
+      for (const animation of stageAnimations) animation.cancel();
+      stageAnimations = [];
       if (button.hasAttribute('aria-current')) return;
+
+      if (!reducedMotion.matches) {
+        stageAnimations = fadeStage(1, 0.12, { duration: 120, easing: 'ease-in', fill: 'forwards' });
+        await Promise.allSettled(stageAnimations.map((animation) => animation.finished));
+        if (version !== switchVersion) return;
+        for (const animation of stageAnimations) animation.cancel();
+        stageAnimations = [];
+      }
+
       for (const [stepIndex, step] of buttons.entries()) {
         if (stepIndex === index) step.setAttribute('aria-current', 'step');
         else step.removeAttribute('aria-current');
         step.querySelector('.step-state').textContent =
           stepIndex < index ? 'Пройден' : stepIndex === index ? 'Сейчас' : 'Далее';
       }
-      for (const animation of stageAnimations) animation.cancel();
       showStage(order, index);
-      stageAnimations = reducedMotion.matches ? [] : stageContent
-        .filter((element) => !element.hidden)
-        .map((element) => element.animate(
-          [{ opacity: 0.65 }, { opacity: 1 }],
-          { duration: 180, easing: 'ease-out' },
-        ));
+      if (!reducedMotion.matches) {
+        stageAnimations = fadeStage(0.12, 1, { duration: 240, easing: 'ease-out' });
+      }
     });
   }
   showStage(order, 2);
